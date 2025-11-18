@@ -131,45 +131,47 @@ export default function ClassPage() {
         />
 
         <div className="bg-white border-b border-[#DADCE0]">
-          <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-7xl mx-auto md:px-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="bg-transparent border-0 h-auto p-0">
-                <TabsTrigger
-                  value="mural"
-                  data-testid="tab-mural"
-                  className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
-                >
-                  Mural
-                </TabsTrigger>
-                <TabsTrigger
-                  value="atividades"
-                  data-testid="tab-atividades"
-                  className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
-                >
-                  Atividades
-                </TabsTrigger>
-                <TabsTrigger
-                  value="aulas"
-                  data-testid="tab-aulas"
-                  className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
-                >
-                  Aulas
-                </TabsTrigger>
-                <TabsTrigger
-                  value="mensagens"
-                  data-testid="tab-mensagens"
-                  className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
-                >
-                  Mensagens
-                </TabsTrigger>
-                <TabsTrigger
-                  value="pessoas"
-                  data-testid="tab-pessoas"
-                  className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
-                >
-                  Pessoas
-                </TabsTrigger>
-              </TabsList>
+              <div className="overflow-x-auto">
+                <TabsList className="bg-transparent border-0 h-auto p-0 w-full justify-start">
+                  <TabsTrigger
+                    value="mural"
+                    data-testid="tab-mural"
+                    className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide whitespace-nowrap"
+                  >
+                    Mural
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="atividades"
+                    data-testid="tab-atividades"
+                    className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide whitespace-nowrap"
+                  >
+                    Atividades
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="aulas"
+                    data-testid="tab-aulas"
+                    className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide whitespace-nowrap"
+                  >
+                    Aulas
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="mensagens"
+                    data-testid="tab-mensagens"
+                    className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide whitespace-nowrap"
+                  >
+                    Mensagens
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="pessoas"
+                    data-testid="tab-pessoas"
+                    className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide whitespace-nowrap"
+                  >
+                    Pessoas
+                  </TabsTrigger>
+                </TabsList>
+              </div>
 
               <TabsContent value="mural" className="mt-0">
                 <div className="max-w-3xl mx-auto py-8">
