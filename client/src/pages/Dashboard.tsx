@@ -7,13 +7,14 @@ import { classData, activities } from '@/data/classData';
 
 export default function Dashboard() {
   const [studentName] = useState('Aluno Demo');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
     <div className="min-h-screen bg-[#F1F3F4]">
-      <ClassroomHeader />
-      <ClassroomSidebar />
+      <ClassroomHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
+      <ClassroomSidebar isOpen={sidebarOpen} />
       
-      <main className="ml-60 pt-16">
+      <main className={`pt-16 transition-all duration-300 ${sidebarOpen ? 'ml-60' : 'ml-0'}`}>
         <div className="max-w-7xl mx-auto px-6 py-8">
           <h1 className="text-3xl text-[#202124] font-normal mb-8" data-testid="text-greeting">
             Olá, {studentName}

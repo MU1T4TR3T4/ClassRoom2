@@ -1,7 +1,11 @@
 import { Home, Calendar, BookOpen, CheckSquare, Archive, Settings } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
-export default function ClassroomSidebar() {
+interface ClassroomSidebarProps {
+  isOpen?: boolean;
+}
+
+export default function ClassroomSidebar({ isOpen = true }: ClassroomSidebarProps) {
   const [location] = useLocation();
 
   const menuItems = [
@@ -14,7 +18,7 @@ export default function ClassroomSidebar() {
   ];
 
   return (
-    <aside className="w-60 bg-white border-r border-[#DADCE0] h-screen fixed left-0 top-16 overflow-y-auto">
+    <aside className={`w-60 bg-white border-r border-[#DADCE0] h-screen fixed top-16 overflow-y-auto transition-all duration-300 ${isOpen ? 'left-0' : '-left-60'}`}>
       <nav className="py-2">
         {menuItems.map((item) => {
           const Icon = item.icon;

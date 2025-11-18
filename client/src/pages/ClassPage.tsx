@@ -45,6 +45,7 @@ export default function ClassPage() {
   const [selectedLesson, setSelectedLesson] = useState<typeof lessons[0] | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const handleSendMessage = () => {
     if (!newMessage.trim()) return;
@@ -119,10 +120,10 @@ export default function ClassPage() {
 
   return (
     <div className="min-h-screen bg-[#F1F3F4]">
-      <ClassroomHeader />
-      <ClassroomSidebar />
+      <ClassroomHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
+      <ClassroomSidebar isOpen={sidebarOpen} />
       
-      <main className="ml-60 pt-16">
+      <main className={`pt-16 transition-all duration-300 ${sidebarOpen ? 'ml-60' : 'ml-0'}`}>
         <ClassHeader
           name={classData.name}
           schedule={classData.schedule}
